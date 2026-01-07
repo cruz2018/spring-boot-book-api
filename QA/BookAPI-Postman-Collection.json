@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "Book API Manual Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Manual and regression tests for Book API endpoints."
+  },
+  "item": [
+    {
+      "name": "Get All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books"] }
+      }
+    },
+    {
+      "name": "Create Book (inline)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"title\":\"1984\",\"author\":\"George Orwell\",\"genre\":\"Dystopian Fiction\"}" },
+        "url": { "raw": "http://localhost:8080/api/books", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books"] }
+      }
+    },
+    {
+      "name": "Get Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "1"] }
+      }
+    },
+    {
+      "name": "Update Book",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"title\":\"1984 (Updated)\",\"author\":\"George Orwell\",\"genre\":\"Dystopian Fiction\"}" },
+        "url": { "raw": "http://localhost:8080/api/books/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "1"] }
+      }
+    },
+    {
+      "name": "Delete Book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "1"] }
+      }
+    },
+    {
+      "name": "Get All Books (after deletion)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books"] }
+      }
+    },
+    {
+      "name": "GET Non-existent Book (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books/999", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "999"] }
+      }
+    },
+    {
+      "name": "PUT Non-existent Book (404)",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Test\",\"author\":\"Test\",\"genre\":\"Test\"}" },
+        "url": { "raw": "http://localhost:8080/api/books/999", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "999"] }
+      }
+    },
+    {
+      "name": "DELETE Non-existent Book (404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books/999", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "999"] }
+      }
+    },
+    {
+      "name": "GET Negative ID (404 or 400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books/-1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "-1"] }
+      }
+    },
+    {
+      "name": "GET Invalid ID Format (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/books/abc", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "books", "abc"] }
+      }
+    }
+  ]
+}
